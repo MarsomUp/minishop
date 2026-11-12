@@ -42,4 +42,10 @@
             </dependency>
 		</dependencies>
 	</dependencyManagement>
+
+    <modules>
+    <module>minishop-common</module>
+    <module>minishop-product-service</module>
+    <module>minishop-order-service</module>
+</modules>
 </project>
