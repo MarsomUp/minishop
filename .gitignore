@@ -9,3 +9,4 @@ target/
 !.mvn/wrapper/*.jar
 .DS_Store
 *.tmp
+effective-pom*.xml
