@@ -17,7 +17,6 @@ public class ErrorCodeTest {
     @Test
     @DisplayName("测试错误码数量")
     void testErrorCodeCount() {
-        assertEquals(16, ErrorCode.values().length);
         assertThat(ErrorCode.values()).hasSize(16);
     }
 
@@ -25,8 +24,7 @@ public class ErrorCodeTest {
     @DisplayName("测试错误码范围")
     @EnumSource(value = ErrorCode.class)
     void testErrorCodeScope(ErrorCode errorCode) {
-        Set<Integer> allowCode = Set.of(400, 404, 409, 500, 503);
-        assertTrue(allowCode.contains(errorCode.getHttpStatus()), () -> errorCode + " not found");
+        assertThat(errorCode.getHttpStatus()).isIn(400, 404, 409, 500, 503);
     }
 
     @ParameterizedTest 
