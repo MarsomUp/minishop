@@ -1,6 +1,5 @@
 package com.minishop.common.error;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.DisplayName;
@@ -33,9 +32,8 @@ public class ErrorCodeTest {
         "STOCK_SERVICE_UNAVAILABLE,503",
         "INTERNAL_ERROR,500",
     })
-    void testErrorCodeMatchSpeci(String name, int expectCode) {
-        ErrorCode code = ErrorCode.valueOf(name);
-        assertEquals(expectCode, code.getHttpStatus(), () -> name + " httpstate is wrong");
+    void testErrorCodeMatchSpecified(String name, int expectCode) {
+        assertThat(ErrorCode.valueOf(name).getHttpStatus()).isEqualTo(expectCode);
     }
 
     @ParameterizedTest 

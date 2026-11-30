@@ -2,37 +2,44 @@ package com.minishop.product.domain.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Objects;
 
 import com.minishop.product.domain.exception.InvalidMoneyException;
 
 public record Money(BigDecimal amount) {
 
-    private static final Integer SCALE = 2;
+    private static final int SCALE = 2;
 
     public Money {
         if (amount == null) {
-            throw new NullPointerException("amount not be null");
+            throw new NullPointerException("Amount cannot be empty");
         }
-        if (amount.scale() > 2) {
-            throw new InvalidMoneyException("amount scale can not large two");
+        if (amount.scale() > SCALE) {
+            throw new InvalidMoneyException("The amount cannot have more than 2 decimal places.");
         }
-        amount.setScale(SCALE, RoundingMode.HALF_UP);
+        amount = amount.setScale(SCALE, RoundingMode.HALF_UP);
     }
 
     public static Money of(String amount) {
-        return new Money(new BigDecimal(amount));
+        try {
+            return new Money(new BigDecimal(amount));
+        } catch(NumberFormatException e) {
+            throw new InvalidMoneyException("The amount is invalid");
+        }
+        
     }
 
-    public static Money of(Long yuan) {
-        return new Money(new BigDecimal(yuan));
+    public static Money of(long yuan) {
+        return new Money(BigDecimal.valueOf(yuan));
     }
 
     public Money add(Money money) {
+        Objects.requireNonNull(money);
         return new Money(this.amount().add(money.amount()));
     }
 
     public Money multiply(int factor) {
-        return new Money(this.amount.multiply(new BigDecimal(factor)));
+        return new Money(this.amount.multiply(BigDecimal.valueOf(factor)));
     }
 
     public boolean isPositive() {
