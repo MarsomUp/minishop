@@ -1,5 +1,6 @@
 package com.minishop.product.domain.repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,10 +17,14 @@ public interface ProductRepository {
     /**
      * 根据ID查找商品
      * @param id 商品ID，传ProductId
-     * @return
+     * @return 商品，不存在时为空
      */
     Optional<Product> findById(ProductId id);
 
+    /**
+     * 查询所以产品
+     * @return 商品列表
+     */
     List<Product> findAll();
 
     List<Product> findAllByStatus(ProductStatus status);
@@ -35,5 +40,7 @@ public interface ProductRepository {
      * 以便拿到精确的异常原因（已下架 / 库存不足）。本方法只负责并发兜底。
      */
     void deductStock(ProductId id, int quantity);
+
+    List<Product> findByIds(Collection<ProductId> ids);
     
 }
