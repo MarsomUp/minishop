@@ -5,7 +5,6 @@ import java.util.Objects;
 import com.minishop.product.application.command.ChangeProductStatusCommand;
 import com.minishop.product.application.command.CreateProductCommand;
 import com.minishop.product.application.view.ProductView;
-import com.minishop.product.domain.exception.InvalidProductException;
 import com.minishop.product.domain.exception.ProductNotFoundException;
 import com.minishop.product.domain.model.Money;
 import com.minishop.product.domain.model.Product;

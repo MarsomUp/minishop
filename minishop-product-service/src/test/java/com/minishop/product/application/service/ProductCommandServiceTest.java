@@ -7,7 +7,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
@@ -28,7 +27,6 @@ import com.minishop.product.domain.exception.ProductNotFoundException;
 import com.minishop.product.domain.model.Money;
 import com.minishop.product.domain.model.Product;
 import com.minishop.product.domain.model.ProductId;
-import com.minishop.product.domain.model.ProductStatus;
 import com.minishop.product.domain.repository.ProductRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -129,5 +127,6 @@ public class ProductCommandServiceTest {
         }).isInstanceOf(InvalidProductException.class);
         verify(productRepository, never()).save(any());
     }
+    
 }
 
